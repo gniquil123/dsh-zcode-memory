@@ -1,7 +1,7 @@
 {
   "name": "dsh-zcode-memory",
   "description": "ZCode-compatible project memory, ZCode memory import, and a memory settings page for DeepSeek Harness",
-  "version": "0.2.7",
+  "version": "0.2.8",
   "license": "MIT",
   "type": "module",
   "main": "lib/index.js",
@@ -45,7 +45,7 @@
     }
   },
   "engines": {
-    "dsh": ">=0.2.1-rc.3 <0.3.0-0"
+    "dsh": ">=0.2.1-rc.3 <0.4.0-0"
   },
   "scripts": {
     "install:dsh": "node install.mjs"
