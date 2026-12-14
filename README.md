@@ -4,7 +4,9 @@ ZCode-compatible project memory, a post-turn changed-files panel with review/ope
 
 English | [简体中文](README.zh.md)
 
-**Compatibility: dsh `>=0.2.1-rc.3 <0.3.0-0`** (declared via `engines.dsh`; verified against `0.2.1-rc.3`, `0.2.1-rc.5`, and `0.2.2-rc.1` — the latter on cordis 4.1.0 / schemastery 3.19.0). The installer refuses to run against an incompatible dsh. For dsh 0.1.x use plugin [v0.1.0](https://github.com/gniquil123/dsh-zcode-memory/releases/tag/v0.1.0).
+**Compatibility: dsh `>=0.2.1-rc.3 <0.4.0-0`** (declared via `engines.dsh`; verified against `0.2.1-rc.3`, `0.2.1-rc.5`, `0.2.2-rc.1` (cordis 4.1.0 / schemastery 3.19.0), and `0.3.0-rc.1`). The installer refuses to run against an incompatible dsh. For dsh 0.1.x use plugin [v0.1.0](https://github.com/gniquil123/dsh-zcode-memory/releases/tag/v0.1.0).
+
+> **Plugin vanished after a dsh upgrade?** Check the plugin page or the startup log for `incompatible-version`: dsh decides compatibility from `engines.dsh` alone, and a release past the range's upper bound makes it skip the whole bundle — memory injection and the settings page disappear together while the plugin itself is fine. Widen the upper bound, restart, and skip the code change (that is exactly how `v0.2.8` took on `0.3.0-rc.1`).
 
 ## Features
 
@@ -101,6 +103,10 @@ Runtime changes made on the settings page persist to `<dsh-home>/dsh-zcode-memor
 - Plain JS, no build step; `lib/client.js` is hand-rolled in dsh ModuleLoader's lazy-CJS factory format. **Caveat**: the dsh 0.2.x client runtime drops a primitive-string `children` passed inside `createElement(type, { children })` (arrays and the third-argument form are fine) — always pass text children as the third argument (`createElement(type, props, text)`), or the element renders empty.
 
 ## Changelog
+
+### v0.2.8 (2026-12-14)
+
+- **Verified against dsh 0.3.0-rc.1** — after the desktop app upgraded to 0.3.0-rc.1 the whole bundle was skipped on the `engines.dsh` upper bound `<0.3.0-0` (`incompatible-version`, refused at startup: memory injection and the settings page disappear together). Auditing every surface the plugin uses against 0.3.0-rc.1 showed a **stale declaration, not an API change**: `agent/pre-step` (the payload gains `messages`/`turn`/`step`/`signal`/`modelSelection`; `{ agent }` and `next()` are unchanged), `Inbox.nextStep`/`prepend`/`remove`, `createUserMessage` with a producer-owned `source.kind` (still `dsh-zcode-memory/memory-context`), `ctx.fs` (now provided by `dsh-fs-sandbox`; `inject: ["fs"]` still satisfied), `TypertRemoteService(ctx, key)` plus the `Remote(name)` decorator, the client `settings.section` slot with its locale-thunk `label`, and `window.__ModuleLoader__.load({id, factory})` with `dsh.client.inject` edges (`@deepseek-ai/dsh-client-ui-slots` became a dynamic package; its package name did not change). The range is widened to `>=0.2.1-rc.3 <0.4.0-0` with zero code changes; verified live: the plugin fiber is active, a new session receives the memory context, and the settings gateway mounts with the host. The installer's version gate reads the same `engines.dsh`, so it needs no separate change.
 
 ### v0.2.7 (2026-11-06)
 
