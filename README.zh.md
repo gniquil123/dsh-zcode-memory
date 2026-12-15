@@ -4,7 +4,7 @@
 
 [English](README.md) | 简体中文
 
-**适配版本：dsh `>=0.2.1-rc.3 <0.4.0-0`**（声明在 `engines.dsh`；在 `0.2.1-rc.3`、`0.2.1-rc.5`、`0.2.2-rc.1`（cordis 4.1.0 / schemastery 3.19.0）与 `0.3.0-rc.1` 上实测通过）。安装器检测到不兼容的 dsh 版本会拒绝安装。dsh 0.1.x 请用插件 [v0.1.0](https://github.com/gniquil123/dsh-zcode-memory/releases/tag/v0.1.0)。
+**适配版本：dsh `>=0.2.1-rc.3 <0.4.0-0`**（声明在 `engines.dsh`；在 `0.2.1-rc.3`、`0.2.1-rc.5`、`0.2.2-rc.1`（cordis 4.1.0 / schemastery 3.19.0）与 `0.3.0-rc.1`、`0.3.0-rc.2` 上实测通过）。安装器检测到不兼容的 dsh 版本会拒绝安装。dsh 0.1.x 请用插件 [v0.1.0](https://github.com/gniquil123/dsh-zcode-memory/releases/tag/v0.1.0)。
 
 > **升级 dsh 后插件“凭空消失”？** 先看插件页或启动日志里的 `incompatible-version`：dsh 的兼容性检查只认 `engines.dsh`，新版本越过范围上界就会**整包跳过**——记忆注入、设置页一起失效，插件代码本身并没有坏。把 `engines.dsh` 上界放宽到包含新版本、重启即可，不需要改代码（本插件 `v0.2.8` 就是这样适配 `0.3.0-rc.1` 的）。
 

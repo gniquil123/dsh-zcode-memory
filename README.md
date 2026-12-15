@@ -4,7 +4,7 @@ ZCode-compatible project memory, a post-turn changed-files panel with review/ope
 
 English | [简体中文](README.zh.md)
 
-**Compatibility: dsh `>=0.2.1-rc.3 <0.4.0-0`** (declared via `engines.dsh`; verified against `0.2.1-rc.3`, `0.2.1-rc.5`, `0.2.2-rc.1` (cordis 4.1.0 / schemastery 3.19.0), and `0.3.0-rc.1`). The installer refuses to run against an incompatible dsh. For dsh 0.1.x use plugin [v0.1.0](https://github.com/gniquil123/dsh-zcode-memory/releases/tag/v0.1.0).
+**Compatibility: dsh `>=0.2.1-rc.3 <0.4.0-0`** (declared via `engines.dsh`; verified against `0.2.1-rc.3`, `0.2.1-rc.5`, `0.2.2-rc.1` (cordis 4.1.0 / schemastery 3.19.0), `0.3.0-rc.1`, and `0.3.0-rc.2`). The installer refuses to run against an incompatible dsh. For dsh 0.1.x use plugin [v0.1.0](https://github.com/gniquil123/dsh-zcode-memory/releases/tag/v0.1.0).
 
 > **Plugin vanished after a dsh upgrade?** Check the plugin page or the startup log for `incompatible-version`: dsh decides compatibility from `engines.dsh` alone, and a release past the range's upper bound makes it skip the whole bundle — memory injection and the settings page disappear together while the plugin itself is fine. Widen the upper bound, restart, and skip the code change (that is exactly how `v0.2.8` took on `0.3.0-rc.1`).
 
