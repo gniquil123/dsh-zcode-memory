@@ -160,4 +160,4 @@ Runtime changes made on the settings page persist to `<dsh-home>/dsh-zcode-memor
 
 ## License
 
-[MIT](LICENSE)
+[MITNC-1.0](LICENSE)
