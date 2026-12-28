@@ -4,7 +4,7 @@ ZCode-compatible project memory, a post-turn changed-files panel with review/ope
 
 English | [简体中文](README.zh.md)
 
-**Compatibility: dsh `>=0.2.1-rc.3 <0.4.0-0`** (declared via `engines.dsh`; verified against `0.2.1-rc.3`, `0.2.1-rc.5`, `0.2.2-rc.1` (cordis 4.1.0 / schemastery 3.19.0), `0.3.0-rc.1`, and `0.3.0-rc.2`). The installer refuses to run against an incompatible dsh. For dsh 0.1.x use plugin [v0.1.0](https://github.com/gniquil123/dsh-zcode-memory/releases/tag/v0.1.0).
+**Compatibility: dsh `>=0.2.1-rc.3 <0.5.0-0`** (declared via `engines.dsh`; verified against `0.2.1-rc.3`, `0.2.1-rc.5`, `0.2.2-rc.1` (cordis 4.1.0 / schemastery 3.19.0), `0.3.0-rc.1`, `0.3.0-rc.2`, and `0.4.0-rc.1`). The installer refuses to run against an incompatible dsh. For dsh 0.1.x use plugin [v0.1.0](https://github.com/gniquil123/dsh-zcode-memory/releases/tag/v0.1.0).
 
 > **Plugin vanished after a dsh upgrade?** Check the plugin page or the startup log for `incompatible-version`: dsh decides compatibility from `engines.dsh` alone, and a release past the range's upper bound makes it skip the whole bundle — memory injection and the settings page disappear together while the plugin itself is fine. Widen the upper bound, restart, and skip the code change (that is exactly how `v0.2.8` took on `0.3.0-rc.1`).
 
@@ -103,6 +103,11 @@ Runtime changes made on the settings page persist to `<dsh-home>/dsh-zcode-memor
 - Plain JS, no build step; `lib/client.js` is hand-rolled in dsh ModuleLoader's lazy-CJS factory format. **Caveat**: the dsh 0.2.x client runtime drops a primitive-string `children` passed inside `createElement(type, { children })` (arrays and the third-argument form are fine) — always pass text children as the third argument (`createElement(type, props, text)`), or the element renders empty.
 
 ## Changelog
+
+### v0.2.9 (2026-12-28)
+
+- **Verified against dsh 0.4.0-rc.1** — the `engines.dsh` upper bound `<0.4.0-0` excluded the new release, so the whole bundle was skipped at startup (`incompatible-version`). The range is widened to `>=0.2.1-rc.3 <0.5.0-0` with zero code changes; the installer's version gate reads the same `engines.dsh`.
+- Evidence, run on an isolated profile against the published `@deepseek-ai/dsh@0.4.0-rc.1` runtime: with the old range the launcher logged `skipping profile bundle "dsh-zcode-memory"`; with the new range there is no skip line, the host half starts (it created `<dsh-home>/memories/projects`), and `node test/smoke.mjs` resolves against 0.4.0-rc.1's package set and reports `SMOKE OK — all store/import/typert checks passed` (the typert contract still matches).
 
 ### v0.2.8 (2026-12-14)
 

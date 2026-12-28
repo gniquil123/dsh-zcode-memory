@@ -4,7 +4,7 @@
 
 [English](README.md) | 简体中文
 
-**适配版本：dsh `>=0.2.1-rc.3 <0.4.0-0`**（声明在 `engines.dsh`；在 `0.2.1-rc.3`、`0.2.1-rc.5`、`0.2.2-rc.1`（cordis 4.1.0 / schemastery 3.19.0）与 `0.3.0-rc.1`、`0.3.0-rc.2` 上实测通过）。安装器检测到不兼容的 dsh 版本会拒绝安装。dsh 0.1.x 请用插件 [v0.1.0](https://github.com/gniquil123/dsh-zcode-memory/releases/tag/v0.1.0)。
+**适配版本：dsh `>=0.2.1-rc.3 <0.5.0-0`**（声明在 `engines.dsh`；在 `0.2.1-rc.3`、`0.2.1-rc.5`、`0.2.2-rc.1`（cordis 4.1.0 / schemastery 3.19.0）与 `0.3.0-rc.1`、`0.3.0-rc.2`、`0.4.0-rc.1` 上实测通过）。安装器检测到不兼容的 dsh 版本会拒绝安装。dsh 0.1.x 请用插件 [v0.1.0](https://github.com/gniquil123/dsh-zcode-memory/releases/tag/v0.1.0)。
 
 > **升级 dsh 后插件“凭空消失”？** 先看插件页或启动日志里的 `incompatible-version`：dsh 的兼容性检查只认 `engines.dsh`，新版本越过范围上界就会**整包跳过**——记忆注入、设置页一起失效，插件代码本身并没有坏。把 `engines.dsh` 上界放宽到包含新版本、重启即可，不需要改代码（本插件 `v0.2.8` 就是这样适配 `0.3.0-rc.1` 的）。
 
@@ -103,6 +103,11 @@ cp -r ~/.zcode/cli/memories/projects ~/.dsh/memories/projects
 - 纯 JS 无构建步骤；`lib/client.js` 按 dsh ModuleLoader 的 lazy-CJS factory 格式手写。**注意**：dsh 0.2.x 客户端运行时会把 `createElement(type, { children: <原始字符串> })` 里的原始字符串 children 丢弃（数组和第三参数形式不受影响）——文本子元素必须用第三参数传递（`createElement(type, props, text)`），否则渲染为空。
 
 ## 更新日志
+
+### v0.2.9（2026-12-28）
+
+- **验证 dsh 0.4.0-rc.1** —— `engines.dsh` 上界 `<0.4.0-0` 把新版本挡在门外，启动时整包被跳过（`incompatible-version`）。范围放宽为 `>=0.2.1-rc.3 <0.5.0-0`，插件代码零改动；安装器的版本门禁读的也是同一个 `engines.dsh`。
+- 证据（隔离 profile，跑已发布的 `@deepseek-ai/dsh@0.4.0-rc.1` 运行时）：旧范围下启动日志有 `skipping profile bundle "dsh-zcode-memory"`；换新范围后不再有跳过行，宿主半启动成功（自己建出了 `<dsh-home>/memories/projects`），`node test/smoke.mjs` 对着 0.4.0-rc.1 的依赖集跑出 `SMOKE OK — all store/import/typert checks passed`（typert 契约仍然对得上）。
 
 ### v0.2.8（2026-12-14）
 
